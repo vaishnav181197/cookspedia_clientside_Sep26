@@ -1,0 +1,93 @@
+<app-header />
+<div class="container-fluid p-0" style="min-height: 80vh;">
+    <!-- Hero -->
+    <div class="container-fluid bg-success ">
+        <div class="row">
+            <div class="col-sm-12 col-md-6 text-light d-flex flex-column justify-content-center">
+                <h1>CooksPedia <i class="fa-solid fa-fire-flame-simple text-warning"></i> 2026</h1>
+                <p style="text-align: justify;"> Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae
+                    assumenda nemo, cum aspernatur
+                    perferendis hic laudantium voluptatibus eaque ullam accusamus id tenetur itaque, voluptatum minima
+                    est cumque commodi maiores praesentium.</p>
+            </div>
+            <div class="col-sm-12 col-md-6 d-flex justify-content-center">
+                <img id="imgpizza"
+                    src="https://png.pngtree.com/png-vector/20230831/ourmid/pngtree-pepperoni-pizza-isolated-with-clipping-path-png-image_9221595.png"
+                    alt="imgpizza" class="img-fluid">
+            </div>
+        </div>
+    </div>
+    <!-- Popular Recipes -->
+    <div>
+        <h3 class="text-center my-3">Popular Recipes Of This Week</h3>
+        <div class=" p-3 d-flex justify-content-around flex-wrap">
+            @if(popularRecipes.length>0){
+
+            @for(i of popularRecipes;track i._id){
+            <div class="card" style="width: 18rem;">
+                <img [src]="i?.image"
+                    class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title text-center">{{i?.name}}</h5>
+                    <p class="card-text text-center">{{i?.cuisine}}</p>
+                </div>
+            </div>
+            }
+
+            }
+            @else {
+            <h3 class="text-center text-danger">No Recipes Available!!</h3>
+            }
+
+
+
+
+        </div>
+    </div>
+    <!-- Banner -->
+    <div class="banner">
+        <div class="banner-child">
+            <h1>50+ Recipes That Very Quick And Fast</h1>
+            <p>Find the perfect food ideas to start your day with the quick and easiest way</p>
+        </div>
+    </div>
+    <!-- Application -->
+    <div class="bg-success container-fluid text-light my-2">
+        <div class="row">
+            <div class="col-sm-12 col-md-6">
+                <img src="https://cdni.iconscout.com/illustration/premium/thumb/mobile-application-build-up-illustration-svg-download-png-2406690.png"
+                    alt="appimg" class="img-fluid">
+            </div>
+            <div class="col-sm-12 col-md-6 d-flex flex-column justify-content-center">
+                <h1>Download Application</h1>
+                <p style="text-align: justify;">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Temporibus reprehenderit labore laboriosam
+                    vero, porro modi iste quia sapiente quod officiis quaerat omnis a blanditiis hic, quasi earum odio
+                    dicta nemo.
+                </p>
+                <div>
+                    <button class="btn">
+                        <i class="fa-solid fa-download text-info fa-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- User Testimonials -->
+    <div class="container-fluid mb-2">
+        <h3 class="text-center my-2">User Testimonials</h3>
+        <div class="row justify-content-around">
+
+            <div class="col-md-4 p-3 border bg-light rounded shadow">
+                <p style="text-align: justify;">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti eveniet alias commodi dolorem rem
+                    tempore harum nisi nemo, nihil, voluptatibus inventore impedit voluptas incidunt deleniti eaque
+                    praesentium laboriosam excepturi illo. Lorem ipsum dolor sit amet consectetur adipisicing elit
+                </p>
+                <h6 style="text-align: end;">-User</h6>
+            </div>
+
+        </div>
+    </div>
+</div>
+<app-footer />

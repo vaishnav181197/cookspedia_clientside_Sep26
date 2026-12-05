@@ -1,0 +1,267 @@
+Angular :-
+===========
+-its a js front-end framework
+-version : 22
+-Developed by Google
+->Features:
+------------
+1.Component Architecture
+2.Data Binding[one way & Two way]
+3.Dependency Injection
+4.Built-in Routing
+5.Server side Rendering
+6.Signals
+7.Zoneless change detection
+8.Modern Control Flow
+9.Modern Built-tools
+10.Single page app development
+11.Service
+12.Directives
+13.Pipes
+14.RxJS
+15.Angular CLI
+16.Lazy Loading
+etc
+
+=>Project creation:
+-Node.js
+-Angular CLI
+	npm install -g @angular/cli
+
+->To create project
+	1.create a folder
+	2.open cmd in folder path
+	3.use command : ng new <app-name>
+->To run server : ng serve / ng s / ng s -o
+
+=>Component:
+    - a piece of UI
+    - in Directory structure , a component is an individual folder with;
+        app.html
+        app.css
+        app.spec.ts
+        app.ts
+    - to creare a component : ng g c <component_name> / ng generate component <component_name>
+    - types of components:
+        1.Standalone component
+        2.Module-based component
+
+
+=>Data Binding:-
+----------------
+Data binding in Angular is the mechanism used to establish communication between
+ the component's TypeScript file (.ts) and its HTML template (.html).
+->One way binding
+    1.Interpolation - {{}} ts->html
+    2.Property Binding - [] ts->html
+    3.Event Binding - () ts->html
+->Two way binding : communication to both sides [ts<->html]
+    -considered as combination of event and Property binding
+    -ngModel directive is necessary for two way binding
+    -[(ngModel)]
+    -to use NgModel , FormsModule must be imported
+
+
+=>Template Variable : variable concept in angular templates , to get refernce of elements
+
+=>Directives:-
+------------------
+-In Angular, directives are special classes that
+ add behavior to HTML elements or modify the structure of the DOM.
+-Types of Directives
+    1.Component
+    2.Structural Directives 
+        *ngIf,*ngFor,*ngSwitch
+    3.Attribute Directives
+        ngClass,ngStyle,ngModel
+
+=>Angular Routing:
+-routes for components to act as pages are registered oon app.routes.ts
+
+    routes:Route=[
+        {path:'route',component:ComponentClassName}
+    ]
+
+
+=>Angular Control Flow
+-used for displaying UI based on conditions and data
+1.@if
+2.@for
+3.@switch
+
+=>RouterLink : special directive for mapping urls to links in templates
+    import and register RouterLink class in component.ts before using in templates
+
+=>Dependency Injection: mechanism used for accessing dependencies/objects from a class to
+a component. Can be done using 'inject' method or constructor
+    -using constructor:
+    
+    constructor(private inj_var:ClassName){
+
+    }
+    
+    -using inject():
+
+    variable=inject(ClassName)
+
+=>Pipes :-
+-----------------
+-pipes are simple functions used for transforming data shown in templates.
+-pipe function accepts a value and returns transformed value without changing the value in source
+ transformed value will be shown in template
+-uses pipe operator(|) in templates for implimentation
+-two types of pipes :
+    1.Built-in Pipes
+        -currency
+        -date
+        -uppercase
+        -lowercase
+        -json
+        -async
+        -percentage
+        etc
+    2.User defined pipes/Custom pipes
+        -to create a custom pipe
+            ng g p <pipe_name> / ng g p folder_name/pipe_name
+        -transform method is used for defining how to transform the input value
+
+
+
+
+=>Services : classes that is commonly accessible for every components in an angular project
+    -created using -> ng g s <service_name> \ ng g s <folder_name>/<service_name>
+    -context/dependencies from a service is accessed in components through Dependency Injection
+    -there are built in services available in angular
+        example ; ActivatedRoute : for handling path parameters
+=>Component Life Cycle:
+    In Angular, the component lifecycle refers to the sequence of stages a component goes through, starting from its creation, rendering, updating, and ending with its destruction.
+
+    Angular provides special methods called Lifecycle Hooks that allow developers to execute custom logic at specific stages of a component's lifecycle.
+
+    Component lifecycle sequence
+    ---------------------------------
+    1. constructor()
+    
+    Initializes the component class. It is a TypeScript class constructor, not an Angular lifecycle hook.
+    2. ngOnChanges()
+    
+    Executes whenever an input property (@Input) changes. Runs before ngOnInit during initial initialization.
+    3. ngOnInit()
+    
+    Executes once after Angular initializes the component's input properties.
+    4. ngDoCheck()
+    
+    Executes during every change detection cycle. Used for custom change detection logic.
+    5. ngAfterContentInit()
+    
+    Executes once after Angular initializes projected content (ng-content).
+    6. ngAfterContentChecked()
+    
+    Executes after Angular checks projected content.
+    7. ngAfterViewInit()
+    
+    Executes once after Angular initializes the component's view and child views.
+    8. ngAfterViewChecked()
+    
+    Executes after Angular checks the component's view and child views.
+    9. ngOnDestroy()
+    
+    Executes just before Angular destroys the component. Used for cleanup.
+
+=>Asynchronous functions in angular
+-RxJS (Reactive Extensions for JavaScript) is a core library in Angular used to compose asynchronous
+ and event-based programs using Observable data streams
+
+    -Observable : An Observable in RxJS is a mechanism used to handle asynchronous data streams over time.
+    -In Angular, Observables are commonly used for:
+        - HTTP requests using HttpClient.
+        - Handling user events.
+        - Reactive forms.
+        - Managing asynchronous data.
+        - Communication between components using services.
+        - Handling real-time data streams.
+    -an observable will only stream data to an end, if its subscribed
+
+        myObservable.subscribe({
+                next: (value) => {
+                    console.log(value);
+                },
+
+                error: (err) => {
+                    console.log(err);
+                },
+
+                complete: () => {
+                    console.log('Completed');
+                }
+            });
+
+
+=>API call in Angular :
+    - using HttpClient Service from angular
+    - HttpClient must be configured as global providing in app.config.ts
+=>Signals
+
+=>Angular Module:
+-In Angular, a Module (NgModule) is a mechanism used to organize an application into logical
+ groups of components, directives, pipes, and services.
+-to create : ng g m <module_name> --routing
+-to create component in module
+    cmd->
+    module_name>ng g c <component_name> --no-standalone
+
+=>Lazy Loading:
+-Lazy Loading is an Angular technique in which a particular module or component is loaded
+ only when the user navigates to the route associated with it.
+
+-Instead of loading the entire application at startup, Angular loads only the required parts.
+
+->This improves:
+- Initial application loading time.
+- Application performance.
+- Bundle size downloaded during initial loading.
+- User experience, especially in large applications.
+
+
+
+=>Angular Forms:-
+-------------------
+-Angular provides two primary approaches for handling user input through forms:
+ Reactive Forms and Template-Driven Forms
+1.Template Driven Form
+-Implicit model created by directives in the HTML template (ngModel).
+-requires FormsModule
+-Asynchronous and mutable (two-way binding) data flow
+-validations Defined via HTML attributes (required, minlength).
+-best for Simple forms like basic login, contact, or newsletter signups
+
+        @Component({
+        selector: 'app-contact',
+        standalone: true,
+        imports: [FormsModule],
+        template: `
+            <form #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm.value)">
+            <input name="username" [(ngModel)]="user.username" required />
+            <button type="submit" [disabled]="contactForm.invalid">Submit</button>
+            </form>
+        `
+        })
+        export class ContactComponent {
+        user = { username: '' };
+
+        onSubmit(formValue: any) {
+            console.log(formValue);
+        }
+        }
+
+
+
+
+
+2.Model Driven Form(Reactive Form)
+-Explicit model defined in the component class (FormGroup, FormControl).
+-requires ReactiveFormsModule
+-Synchronous and immutable data flow
+-Validations Defined via TypeScript functions (Validators.required).
+-best for Complex forms, dynamic fields (FormArray), custom validation, and unit testing.
+

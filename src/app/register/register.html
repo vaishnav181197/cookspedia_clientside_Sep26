@@ -1,0 +1,40 @@
+<div class="container-fluid d-flex align-items-center" style="height: 100vh;">
+    <div class="row w-100">
+        <div class="col-sm-12 col-md-6">
+            <div class="border bg-light border-2 rounded p-3">
+                <h2 class="text-center mb-1">Cookspedia<i class="fa-solid fa-fire-flame-simple text-warning"></i></h2>
+                <h3 class="text-center my-2">User Sign Up</h3>
+                <form #regForm="ngForm" (ngSubmit)="handleSubmit(regForm)">
+                    <input type="text" #emailInp="ngModel" name="email" [(ngModel)]="signUpForm.email" required pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$" placeholder="Enter Email ID" class="form-control mb-2">
+                    @if(emailInp.invalid && emailInp.touched){
+                        <span class="text-danger">*Invalid Email</span>
+                    }
+                    <input type="text" #unameInp="ngModel" name="username" [(ngModel)]="signUpForm.username" required minlength="3" placeholder="Enter Username" class="form-control mb-2">
+                     @if(unameInp.invalid && unameInp.touched){
+                        <span class="text-danger">*Invalid Username</span>
+                    }
+                    <input type="password" #pswdInp="ngModel" name="password" [(ngModel)]="signUpForm.password" required minlength="3" maxlength="8" placeholder="Enter Password" class="form-control mb-2">
+                     @if(pswdInp.invalid && pswdInp.touched){
+                        <span class="text-danger">*Invalid Password</span>
+                    }
+                    <div class="d-grid">
+                        <button class="btn btn-primary" type="submit" [disabled]="regForm.invalid">Sign Up</button>
+                    </div>
+                    <div class="my-2">
+                        <a routerLink="/">Go to Home</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-6 p-5">
+            <h1>Create New Account</h1>
+            <h4>What will you get?</h4>
+            <ul>
+                <li>Different Recipes</li>
+                <li>Easy Cooking Methods</li>
+                <li>Save your favourite recipes</li>
+                <li>Download recipes</li>
+            </ul>
+        </div>
+    </div>
+</div>

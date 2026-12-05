@@ -1,0 +1,43 @@
+<div class="container-fluid p-0" style="min-height: 100vh;">
+    <div class="row container-fluid g-0">
+        <div class="col-sm-6 col-md-3">
+            <app-sidebar></app-sidebar>
+        </div>
+        <div class="col-sm-6 col-md-9 p-2">
+            <div class="d-flex flex-wrap justify-content-between">
+                <h2 class="display-4 p-2">All Recipes</h2>
+                <div class="w-50 d-flex align-items-center">
+                    <input type="search" placeholder="Enter keyword" class="form-control">
+                </div>
+            </div>
+            <a routerLink="" class="btn btn-primary my-2">Add New Recipe +</a>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Cuisine</th>
+                        <th>Image</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Biriyani</td>
+                        <td>Indian</td>
+                        <td>
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWhwWq7IOIqTu7k5nK3pP4vzVMziSlO4KPJJ1aNKSXWaf_bd6x2Un-jNw&s=10"
+                             alt="foodimg" height="200px" width="200px">
+                        </td>
+                        <td>
+                            <a routerLink="/recipe/1"><i class="fa-regular fa-pen-to-square fa-lg" style="color: rgb(255, 212, 59);"></i></a>
+                            <button class="btn"><i class="fa-solid fa-trash fa-lg" style="color: rgb(235, 10, 10);"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>

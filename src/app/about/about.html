@@ -1,0 +1,62 @@
+<app-header />
+<div class="container-fluid" style="min-height: 80vh;">
+    <div class="row">
+        <div class="col-md-6 bg-success d-flex justify-content-center">
+            <img src="https://rosepng.com/wp-content/uploads/2024/10/s11728_healthy_food_dish_isolated_on_white_background_-styli_170b6cc9-d8ba-46a5-89e5-537259b148f8_0-photoroom.png"
+                alt="abtimg" class="" height="400px">
+        </div>
+        <div class="col-md-6 d-flex flex-column justify-content-center">
+            <h6 class="display-4">Welcome to Cookspedia</h6>
+            <p>Discover 100+ recipes in your hand with the best recipes. Help you to find the easiest ways to cook</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 p-3">
+            <h3>About Us</h3>
+            <p style="text-align: justify;">
+                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Debitis ea sed exercitationem nostrum. Eveniet
+                dolor quidem nihil voluptatem laborum temporibus rem, qui atque dolore ducimus est, numquam incidunt
+                error alias?
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas, repellendus temporibus nobis voluptates
+                in beatae consectetur quis expedita at natus ratione sequi aspernatur corporis voluptatem iste
+                perferendis error, consequatur nesciunt.
+            </p>
+            <p style="text-align: justify;">
+                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Debitis ea sed exercitationem nostrum. Eveniet
+                dolor quidem nihil voluptatem laborum temporibus rem, qui atque dolore ducimus est, numquam incidunt
+                error alias?
+            </p>
+            <a href="/" class="btn btn-primary">Click to Know More</a>
+        </div>
+        <div class="col-md-6 d-flex justify-content-center">
+            <img src="https://purepng.com/public/uploads/large/purepng.com-chefcheftrained-professional-cookfood-preparationkitchenchefsexperienced-1421526669381orqyr.png" alt="abtcookimng"
+            height="450px">
+        </div>
+    </div>
+    <div class="container-fluid p-2">
+        <h3 class="m-2">Our Chefs</h3>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Joining Date</th>
+                    <th>Salary</th>
+                    <th>Attendance</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(chef of chefs;track chef.id){
+                    <tr>
+                        <td>{{chef.id}}</td>
+                        <td>{{chef.name|uppercase}}</td>
+                        <td>{{chef.joining_date|date:'longDate'}}</td>
+                        <td>{{chef.salary|currency:'INR'}}</td>
+                        <td>{{chef.attendance|percent}}</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<app-footer />

@@ -1,0 +1,73 @@
+<app-header />
+<!-- Recipes -->
+<div class="container-fluid" style="min-height: 80vh;">
+    <div class="row">
+        <div class="col-sm-12 col-md-3 p-2 border-end">
+            <h4>Filters</h4>
+            <button class="btn w-100 my-2">All</button>
+            <!-- cuisine filter -->
+            <button class="btn w-100 mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#cuisine"
+                aria-expanded="false" aria-controls="collapseExample">
+                Cuisine<i class="fa-solid fa-chevron-down text-dark"></i>
+            </button>
+            <div class="collapse w-100" id="cuisine">
+                <div class="card card-body">
+                    @if(cuisines.length>0){
+                    <div class="d-flex flex-wrap gap-2 justify-content-around">
+                        @for(c of cuisines;track c){
+                        <button class="btn border">
+                            {{c}}
+                        </button>
+                        }
+                    </div>
+                    }
+                </div>
+            </div>
+            <!-- meal-type filter -->
+            <button class="btn w-100 mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#mealType"
+                aria-expanded="false" aria-controls="collapseExample">
+                Meal Type<i class="fa-solid fa-chevron-down text-dark"></i>
+            </button>
+            <div class="collapse w-100" id="mealType">
+                <div class="card card-body">
+                    @if(mealTypes.length>0){
+                    <div class="d-flex flex-wrap gap-2 justify-content-around">
+                        @for(c of mealTypes;track c){
+                        <button class="btn border">
+                            {{c}}
+                        </button>
+                        }
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-9 p-2">
+            <div class="d-flex justify-content-between align-items-center">
+                <h4 class="display-3">Recipes</h4>
+                <div class="w-50">
+                    <input type="search" name="search" [(ngModel)]="searchkeyword" placeholder="Enter Keyword to search" class="form-control">
+                </div>
+            </div>
+            <div class="d-flex justify-content-around flex-wrap gap-2">
+                @if(recipeList.length>0){
+                @for(i of recipeList|search:searchkeyword;track i._id){
+                <div class="card" style="width: 18rem;">
+                    <img [src]="i?.image" class="card-img-top" height="300px" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center">{{i?.name}}</h5>
+                        <p class="card-text text-center">{{i?.cuisine}}</p>
+                    </div>
+                </div>
+                }
+
+                }
+                @else{
+                <h3 class="text-center text-danger">No Recipes Available!!!</h3>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+<app-footer />

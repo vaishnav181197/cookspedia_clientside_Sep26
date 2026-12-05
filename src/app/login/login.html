@@ -1,0 +1,25 @@
+<div class="d-flex justify-content-center align-items-center" style="height: 100vh;">
+    <div class="w-50 p-2">
+        <h3 class="text-center">Cookspedia <i class="fa-solid fa-fire-flame-simple text-warning"></i></h3>
+        <h5 class="text-center">Get more than 100+ recipes on your fingertips!!</h5>
+        <div class="bg-light border border-2 rounded shadow p-4">
+            <h3 class="text-center my-2">User Signin</h3>
+            <form #loginForm="ngForm" (ngSubmit)="handleSubmit()">
+                <input type="text" name="email" [(ngModel)]="loginData.email" #emailInp="ngModel" required pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$" placeholder="Enter Email ID" class="form-control mb-3">
+                @if(emailInp.invalid && emailInp.touched){
+                    <span class="text-danger">*Invalid Email</span>
+                }
+                <input type="password" name="password" [(ngModel)]="loginData.password" #passwordInp="ngModel" required minlength="3" placeholder="Enter Password" class="form-control mb-3">
+                @if(passwordInp.invalid && passwordInp.touched){
+                    <span class="text-danger">*Invalid Password</span>
+                }
+                <div class="d-grid">
+                    <button class="btn btn-success" [disabled]="loginForm.invalid" type="submit">Sign In</button>
+                </div>
+                <div class="my-2">
+                    <a routerLink="/">Go to Home</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

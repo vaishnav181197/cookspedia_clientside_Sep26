@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+    <div class="container-fluid">
+        <a class="navbar-brand" routerLink="/">
+            <i class="fa-solid fa-fire-flame-simple text-warning"></i>
+            Cookspedia
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/recipes">Recipes</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/about">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/contact">Contact</a>
+                </li>
+            </ul>
+            <div class="dropdown dropstart">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fa-regular fa-user text-info"></i>
+                    @if(username){
+                    {{username}}
+                    }
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                    @if(!username){
+                    <li><a class="dropdown-item" routerLink="/signup">Sign Up</a></li>
+                    <li><a class="dropdown-item" routerLink="/signin">Sign In</a></li>
+                    }
+                    @else {
+                    <li><a class="dropdown-item" routerLink="/profile">Profile</a></li>
+                    <li><a class="dropdown-item" routerLink="/saved">Saved Recipes</a></li>
+                    <li><button (click)="handleLogout()" class="btn dropdown-item text-danger">Logout</button></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
