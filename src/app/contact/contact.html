@@ -44,16 +44,28 @@
             </div>
         </div>
         <div class="col-md-6 d-flex justify-content-center align-items-center">
-            <div class="w-75 border shadow bg-light p-4">
+            <form [formGroup]="testimonyForm" class="w-75 border shadow bg-light p-4"
+             (ngSubmit)="handleSubmit()">
                 <h3 class="text-center mb-2">Add Your Testimony</h3>
-                <input type="text" placeholder="Name" class="form-control mb-3">
-                <input type="text" placeholder="Email" class="form-control mb-3">
-                <textarea name="" placeholder="Enter your Testimony" id="" class="form-control mb-3"></textarea>
+                <input type="text" formControlName="name" placeholder="Name" class="form-control mb-3">
+                <!-- {{testimonyForm.controls['name'].touched}}
+                {{testimonyForm.controls['name'].invalid}} -->
+                @if(testimonyForm.controls['name'].touched && testimonyForm.controls['name'].invalid){
+                    <div class="text-danger">*Invalid Name</div>
+                }
+                <input type="text" formControlName="email" placeholder="Email" class="form-control mb-3">
+                 @if(testimonyForm.controls['email'].touched && testimonyForm.controls['email'].invalid){
+                    <div class="text-danger">*Invalid Email</div>
+                }
+                <textarea name="" formControlName="testimony" placeholder="Enter your Testimony" id="" class="form-control mb-3"></textarea>
+                 @if(testimonyForm.controls['testimony'].touched && testimonyForm.controls['testimony'].invalid){
+                    <div class="text-danger">*Invalid Name</div>
+                }
                 <p class="mb-3">By submitting, You are agreeing with the terms and consitions of the website. We may use your details in our website</p>
                 <div class="text-end">
-                    <button class="btn btn-success">Send</button>
+                    <button class="btn btn-success" [disabled]="testimonyForm.invalid">Send</button>
                 </div>
-            </div>
+            </form>
         </div>
     </div>
 </div>

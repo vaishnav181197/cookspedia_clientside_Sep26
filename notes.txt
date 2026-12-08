@@ -260,8 +260,10 @@ a component. Can be done using 'inject' method or constructor
 
 2.Model Driven Form(Reactive Form)
 -Explicit model defined in the component class (FormGroup, FormControl).
+    FormBuilder service is used for defining formGroup and form controls in component class
 -requires ReactiveFormsModule
 -Synchronous and immutable data flow
 -Validations Defined via TypeScript functions (Validators.required).
 -best for Complex forms, dynamic fields (FormArray), custom validation, and unit testing.
+
 

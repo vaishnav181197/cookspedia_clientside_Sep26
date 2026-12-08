@@ -28,4 +28,21 @@ export class Api {
     return this.http.post(`${this.base_url}/signin`,data)
   }
 
+  addTestimonyApi(data:any){
+    return this.http.post(`${this.base_url}/addtestimony`,data)
+  }
+
+  approvedTestimoniesApi(){
+    return this.http.get(`${this.base_url}/approvedtestimonies`)
+  }
+
+
+  getRecipeDetails(id:any){
+    return this.http.get(`${this.base_url}/recipe/${id}`,{
+      headers:{
+        'Authorization':`Token ${sessionStorage.getItem('token')}`
+      }
+    })
+  }
+
 }

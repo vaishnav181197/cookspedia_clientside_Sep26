@@ -1,1 +1,64 @@
-<p>details works!</p>
+<app-header />
+<div class="container-fluid" style="min-height: 80vh;">
+    <h2>{{recipeDetails?.name}}</h2>
+    <div class="row">
+        <div class="col-md-6 d-flex flex-column justify-content-center align-items-center border-end">
+            <img src="{{recipeDetails?.image}}" alt="recipe image" class="img-fluid w-75">
+            <div class="my-3 w-75 d-flex justify-content-between">
+                <button class="btn btn-outline-primary">
+                    <i class="fa-solid fa-floppy-disk" style="color: rgb(177, 151, 252);"></i>
+                    Save Recipe
+                </button>
+                <button class="btn btn-outline-success">
+                    <i class="fa-solid fa-file-arrow-down" style="color: rgb(255, 212, 59);"></i>
+                    Download Recipe
+                </button>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <h4>{{recipeDetails?.name}}</h4>
+            <div class="row text-center">
+                <div class=" col-md-4 p-2 border bg-light rounded">
+                    <i class="fa-solid fa-pizza-slice" style="color: rgb(99, 230, 190);"></i>{{' '}}
+                    <b>Cuisine : </b>
+                    {{recipeDetails?.cuisine}}
+                </div>
+                <div class=" col-md-4 p-2 border bg-light rounded">
+                    <i class="fa-solid fa-circle-exclamation" style="color: rgb(255, 212, 59);"></i>{{' '}}
+                    <b>Difficulty : </b>
+                    {{recipeDetails?.difficulty}}
+                </div>
+                <div class=" col-md-4 p-2 border bg-light rounded">
+                    <i class="fa-regular fa-clock" style="color: rgb(116, 192, 252);"></i>{{' '}} <b>Cooking Time(Mins) : </b>
+                    {{recipeDetails?.cookTimeMinutes}}
+                </div>
+                <div class=" col-md-4 p-2 border bg-light rounded">
+                    <i class="fa-solid fa-people-group" style="color: rgb(72, 220, 250);"></i> {{' '}}<b>Servings : </b>
+                    {{recipeDetails?.servings}}
+                </div>
+                <div class=" col-md-4 p-2 border bg-light rounded">
+                   <i class="fa-solid fa-utensils" style="color: rgb(137, 72, 250);"></i> {{' '}}<b>Meal Types : </b>
+                    {{recipeDetails?.mealType}}
+                </div>
+                <div class=" col-md-4 p-2 border bg-light rounded">
+                   <i class="fa-brands fa-nutritionix" style="color: rgb(228, 197, 20);"></i> {{' '}}<b>Calories Per Servings : </b>
+                    {{recipeDetails?.caloriesPerServing}}
+                </div>
+            </div>
+            <h4 class="my-3">Ingredients</h4>
+            <ol>
+                @for(i of recipeDetails?.ingredients;track i){
+                    <li>{{i}}</li>
+                }
+            </ol>
+            <h4 class="my-3">Instructions</h4>
+            <ol type="A">
+                @for(i of recipeDetails?.instructions;track i){
+                    <li>{{i}}</li>
+                }
+            </ol>
+        </div>
+    </div>
+    
+</div>
+<app-footer />
