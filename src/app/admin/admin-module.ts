@@ -10,6 +10,8 @@ import { Downloads } from './downloads/downloads';
 import { Sidebar } from './sidebar/sidebar';
 import { ManageRecipe } from './manage-recipe/manage-recipe';
 import { Router, RouterLink } from '@angular/router';
+import { SearchPipe } from '../pipes/search-pipe';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -24,7 +26,9 @@ import { Router, RouterLink } from '@angular/router';
   imports: [
     CommonModule,
     AdminRoutingModule,
-    RouterLink
+    RouterLink,
+    SearchPipe,
+    FormsModule
   ]
 })
 export class AdminModule { }

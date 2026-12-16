@@ -1,14 +1,14 @@
 export interface Recipe{
-    _id:string;
+    // _id:string;
     name:string;
     ingredients:string[];
     instructions:string[];
-    prepTimeMinutes:number;
-    cookTimeMinutes:number;
-    servings:number;
+    prepTimeMinutes:string;
+    cookTimeMinutes:string;
+    servings:string;
     difficulty:string;
     cuisine:string;
-    caloriesPerServing:number;
+    caloriesPerServing:string;
     image:string;
     mealType:string[];
 }

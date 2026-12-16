@@ -37,12 +37,49 @@ export class Api {
   }
 
 
-  getRecipeDetails(id:any){
-    return this.http.get(`${this.base_url}/recipe/${id}`,{
-      headers:{
-        'Authorization':`Token ${sessionStorage.getItem('token')}`
+  appendToken(){
+    if(sessionStorage.getItem('token')){
+      const header={
+        headers:{
+          'Authorization':`Token ${sessionStorage.getItem('token')}`
+        }
       }
-    })
+      return header
+    }
+    return {}
+  }
+
+
+  getRecipeDetails(id:any){
+    return this.http.get(`${this.base_url}/recipe/${id}`,this.appendToken())
+  }
+
+  getRelatedRecipes(cuisine:any){
+    return this.http.get(`${this.base_url}/related-recipe?cuisine=${cuisine}`,this.appendToken())
+  }
+
+  addDownloadApi(id:any,data:any){
+    return this.http.post(`${this.base_url}/adddownload/${id}`,data,this.appendToken())
+  }
+
+  addSavedRecipeApi(id:any,data:any){
+    return this.http.post(`${this.base_url}/save-recipe/${id}`,data,this.appendToken())
+  }
+
+  allSavedRecipesApi(){
+    return this.http.get(`${this.base_url}/save-list`,this.appendToken())
+  }
+
+  removeSavedRecipeApi(id:any){
+    return this.http.delete(`${this.base_url}/remove-save-recipe/${id}`,this.appendToken())
+  }
+
+  downloadListApi(){
+    return this.http.get(`${this.base_url}/downloadlist`,this.appendToken())
+  }
+
+  updateProfileApi(data:any){
+    return this.http.put(`${this.base_url}/update-profile`,data,this.appendToken())
   }
 
 }

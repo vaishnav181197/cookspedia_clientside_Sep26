@@ -13,6 +13,7 @@ import { OnInit } from '@angular/core';
 export class Home implements OnInit {
 
   popularRecipes:any[]=[]
+  testimonies:any[]=[]
 
   constructor(private api:Api){}
 
@@ -28,8 +29,21 @@ export class Home implements OnInit {
     })
   }
 
+  getApprovedtestimonies(){
+    this.api.approvedTestimoniesApi().subscribe({
+      next:(res:any)=>{
+        console.log(res)
+        this.testimonies=res
+      },
+      error:(err:any)=>{
+        console.log(err)
+      }
+    })
+  }
+
   ngOnInit(): void {
     this.getPopularRecipes()
+    this.getApprovedtestimonies()
   }
 
 

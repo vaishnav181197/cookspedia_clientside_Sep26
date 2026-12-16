@@ -1,1 +1,55 @@
-<p>manage-recipe works!</p>
+<div class="container-fluid p-0" style="min-height: 100vh;">
+    <div class="row container-fluid g-0">
+        <div class="col-sm-6 col-md-3">
+            <app-sidebar></app-sidebar>
+        </div>
+        <div class="col-sm-6 col-md-9 p-2 d-flex justify-content-center align-items-center">
+
+            <div class="w-75 border shadow p-2">
+                <h3 class="text-center my-2">Add Recipe</h3>
+                <form action="">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input type="text" placeholder="Name" [(ngModel)]="recipeData.name" name="Name" class="form-control mb-3">
+                            <input type="text" placeholder="Preperation Time(Minutes)" [(ngModel)]="recipeData.prepTimeMinutes" name="prepTime"
+                                class="form-control mb-3">
+                            <input type="text" placeholder="Cooking Time(Minutes)" [(ngModel)]="recipeData.cookTimeMinutes" name="cookTime"
+                                class="form-control mb-3">
+                            <input type="text" placeholder="Cuisine" name="cuisine" [(ngModel)]="recipeData.cuisine" class="form-control mb-3">
+                            <div class="d-flex">
+                                <input type="text" name="ingredient" placeholder="Ingredients"
+                                    class="form-control w-75">
+                                <button class="btn w-25 btn-outline-dark">+</button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" placeholder="Calories Per Servings" [(ngModel)]="recipeData.caloriesPerServing" name="calory"
+                                class="form-control mb-3">
+                            <input type="text" placeholder="Servings" name="servings" [(ngModel)]="recipeData.servings" class="form-control mb-3">
+                            <select name="difficulty" id="" class="form-control mb-3" [(ngModel)]="recipeData.difficulty">
+                                <option value="" disabled selected>--Select Difficulty--</option>
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                            <input type="text" name="imag" placeholder="Image URL" [(ngModel)]="recipeData.image" class="form-control mb-3">
+                            <div class="d-flex">
+                                <input type="text" name="instructions" placeholder="Instructions"
+                                    class="form-control w-75">
+                                <button class="btn w-25 btn-outline-dark">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="my-3 d-flex gap-2 ">
+                        <input type="text" name="mealType" placeholder="Meal Type" class="form-control">
+                        <button class="btn btn-outline-dark">+</button>
+                    </div>
+                    <div class="d-grid">
+                        <button class="btn btn-success" (click)="handleSubmit()" type="button">Submit</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -7,10 +7,11 @@
             <div class="d-flex flex-wrap justify-content-between">
                 <h2 class="display-4 p-2">All Recipes</h2>
                 <div class="w-50 d-flex align-items-center">
-                    <input type="search" placeholder="Enter keyword" class="form-control">
+                    <input type="search" [(ngModel)]="searchKeyword" placeholder="Enter keyword" class="form-control">
                 </div>
             </div>
-            <a routerLink="" class="btn btn-primary my-2">Add New Recipe +</a>
+            <a routerLink="/admin/recipe/add" class="btn btn-primary my-2">Add New Recipe +</a>
+            @if(recipeList.length>0){
             <table class="table table-bordered">
                 <thead>
                     <tr>
@@ -22,21 +23,31 @@
                     </tr>
                 </thead>
                 <tbody>
+                    @for(i of recipeList|search:searchKeyword;track i._id;let slno=$index){
                     <tr>
-                        <td>1</td>
-                        <td>Biriyani</td>
-                        <td>Indian</td>
+                        <td>{{slno+1}}</td>
+                        <td>{{i?.name}}</td>
+                        <td>{{i?.cuisine}}</td>
                         <td>
-                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWhwWq7IOIqTu7k5nK3pP4vzVMziSlO4KPJJ1aNKSXWaf_bd6x2Un-jNw&s=10"
-                             alt="foodimg" height="200px" width="200px">
+                            <img src="{{i?.image}}"
+                                alt="foodimg" height="200px" width="200px">
                         </td>
                         <td>
-                            <a routerLink="/recipe/1"><i class="fa-regular fa-pen-to-square fa-lg" style="color: rgb(255, 212, 59);"></i></a>
-                            <button class="btn"><i class="fa-solid fa-trash fa-lg" style="color: rgb(235, 10, 10);"></i></button>
+                            <a routerLink="/recipe/1"><i class="fa-regular fa-pen-to-square fa-lg"
+                                    style="color: rgb(255, 212, 59);"></i></a>
+                            <button class="btn"><i class="fa-solid fa-trash fa-lg"
+                                    style="color: rgb(235, 10, 10);"></i></button>
                         </td>
                     </tr>
+                    }
+
                 </tbody>
             </table>
+            }
+            @else {
+            <h4 class="text-center text-danger my-4">No Recipes!!</h4>
+            }
+
 
         </div>
     </div>

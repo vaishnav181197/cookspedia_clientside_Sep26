@@ -5,11 +5,11 @@
         <div class="col-md-6 d-flex flex-column justify-content-center align-items-center border-end">
             <img src="{{recipeDetails?.image}}" alt="recipe image" class="img-fluid w-75">
             <div class="my-3 w-75 d-flex justify-content-between">
-                <button class="btn btn-outline-primary">
+                <button class="btn btn-outline-primary" (click)="addSavedRecipe()">
                     <i class="fa-solid fa-floppy-disk" style="color: rgb(177, 151, 252);"></i>
                     Save Recipe
                 </button>
-                <button class="btn btn-outline-success">
+                <button class="btn btn-outline-success" (click)="addDownload()">
                     <i class="fa-solid fa-file-arrow-down" style="color: rgb(255, 212, 59);"></i>
                     Download Recipe
                 </button>
@@ -29,7 +29,8 @@
                     {{recipeDetails?.difficulty}}
                 </div>
                 <div class=" col-md-4 p-2 border bg-light rounded">
-                    <i class="fa-regular fa-clock" style="color: rgb(116, 192, 252);"></i>{{' '}} <b>Cooking Time(Mins) : </b>
+                    <i class="fa-regular fa-clock" style="color: rgb(116, 192, 252);"></i>{{' '}} <b>Cooking Time(Mins)
+                        : </b>
                     {{recipeDetails?.cookTimeMinutes}}
                 </div>
                 <div class=" col-md-4 p-2 border bg-light rounded">
@@ -37,28 +38,50 @@
                     {{recipeDetails?.servings}}
                 </div>
                 <div class=" col-md-4 p-2 border bg-light rounded">
-                   <i class="fa-solid fa-utensils" style="color: rgb(137, 72, 250);"></i> {{' '}}<b>Meal Types : </b>
+                    <i class="fa-solid fa-utensils" style="color: rgb(137, 72, 250);"></i> {{' '}}<b>Meal Types : </b>
                     {{recipeDetails?.mealType}}
                 </div>
                 <div class=" col-md-4 p-2 border bg-light rounded">
-                   <i class="fa-brands fa-nutritionix" style="color: rgb(228, 197, 20);"></i> {{' '}}<b>Calories Per Servings : </b>
+                    <i class="fa-brands fa-nutritionix" style="color: rgb(228, 197, 20);"></i> {{' '}}<b>Calories Per
+                        Servings : </b>
                     {{recipeDetails?.caloriesPerServing}}
                 </div>
             </div>
             <h4 class="my-3">Ingredients</h4>
             <ol>
                 @for(i of recipeDetails?.ingredients;track i){
-                    <li>{{i}}</li>
+                <li>{{i}}</li>
                 }
             </ol>
             <h4 class="my-3">Instructions</h4>
             <ol type="A">
                 @for(i of recipeDetails?.instructions;track i){
-                    <li>{{i}}</li>
+                <li>{{i}}</li>
                 }
             </ol>
         </div>
     </div>
-    
+    <div class="container-fluid p-2">
+        <h3>Related Recipes</h3>
+        @if(relatedRecipes.length>0){
+        <div class="d-flex justify-content-around align-items-center gap-2 flex-wrap">
+            @for(r of relatedRecipes.slice(0,5);track r._id){
+            <div class="card" style="width: 10rem;">
+                <img src="{{r?.image}}" alt="img">
+                <div class="card-body">
+                    <h5 class="card-title text-center">{{r?.name}}</h5>
+                </div>
+            </div>
+            }
+            @if(relatedRecipes.length>5){
+                <a routerLink="/recipes">View More...</a>
+            }
+        </div>
+        }
+        @else{
+        <h6 class="text-danger">Not Available</h6>
+        }
+    </div>
+
 </div>
 <app-footer />

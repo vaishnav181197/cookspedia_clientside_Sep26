@@ -11,12 +11,12 @@
     <div class="offcanvas-body">
         <div>
             <label for="fileinp" class="d-flex justify-content-center">
-                <input type="file" name="" style="display: none;" id="fileinp">
-                <img src="https://static.vecteezy.com/system/resources/thumbnails/037/468/797/small/user-icon-illustration-for-graphic-design-logo-web-site-social-media-mobile-app-ui-png.png" alt="uploadprofile"
+                <input type="file" (change)="onFileSelected($event)" name="" style="display: none;" id="fileinp">
+                <img [src]="(profilePic)?(profilePic):'https://static.vecteezy.com/system/resources/thumbnails/037/468/797/small/user-icon-illustration-for-graphic-design-logo-web-site-social-media-mobile-app-ui-png.png'" alt="uploadprofile'"
                 style="height: 200px;">
             </label>
-            <input type="text" placeholder="Enter Username" class="form-control mt-3">
-            <button class="btn btn-primary mt-3">Update</button>
+            <input type="text" [(ngModel)]="userName" placeholder="Enter Username" class="form-control mt-3">
+            <button class="btn btn-primary mt-3" (click)="handleSubmit()">Update</button>
         </div>
     </div>
 </div>

@@ -10,7 +10,7 @@ import { Feedback } from './feedback/feedback';
 const routes: Routes = [
   {path:'',component:Dashboard},
   {path:'recipes',component:Recipes},
-  {path:'recipe/:id',component:ManageRecipe},
+  {path:'recipe/add',component:ManageRecipe},
   {path:'downloads',component:Downloads},
   {path:'users',component:Users},
   {path:'feedbacks',component:Feedback},

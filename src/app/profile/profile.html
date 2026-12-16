@@ -18,7 +18,7 @@
                 Lorem ipsum dolor sit amet consectetur adipisicing elit.
             </p>
             <div>
-                <app-profile-sidebar/>
+                <app-profile-sidebar />
             </div>
         </div>
     </div>
@@ -26,14 +26,22 @@
     <div>
         <h5 class="display-4">Downloaded Recipes</h5>
         <div class="my-3 d-flex justify-content-around flex-wrap gap-2">
-
+            @if(downloads.length>0){
+            @for(i of downloads;track i._id){
             <div class="card" style="width: 18rem;">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGPaL1UyCty82MxvMfhLTLDxAxcQK7dUCd2dgjUZKTLA&s=10"
+                <img src="{{i.image}}"
                     class="card-img-top" height="300px" alt="...">
                 <div class="card-body">
-                    <h5 class="card-title text-center">Biriyani</h5>
+                    <h5 class="card-title text-center">{{i.name}}</h5>
                 </div>
             </div>
+            }
+
+            }
+            @else {
+            <h3 class="text-center text-danger my-3">No Downloads Yet!!</h3>
+            }
+
 
         </div>
     </div>

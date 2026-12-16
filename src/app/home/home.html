@@ -25,8 +25,7 @@
 
             @for(i of popularRecipes;track i._id){
             <div class="card" style="width: 18rem;">
-                <img [src]="i?.image"
-                    class="card-img-top" alt="...">
+                <img [src]="i?.image" class="card-img-top" alt="...">
                 <div class="card-body">
                     <h5 class="card-title text-center">{{i?.name}}</h5>
                     <p class="card-text text-center">{{i?.cuisine}}</p>
@@ -76,16 +75,23 @@
     <!-- User Testimonials -->
     <div class="container-fluid mb-2">
         <h3 class="text-center my-2">User Testimonials</h3>
-        <div class="row justify-content-around">
+        <div class="row justify-content-around gap-2">
+            @if(testimonies.length>0){
 
+            @for(t of testimonies;track t._id){
             <div class="col-md-4 p-3 border bg-light rounded shadow">
                 <p style="text-align: justify;">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti eveniet alias commodi dolorem rem
-                    tempore harum nisi nemo, nihil, voluptatibus inventore impedit voluptas incidunt deleniti eaque
-                    praesentium laboriosam excepturi illo. Lorem ipsum dolor sit amet consectetur adipisicing elit
+                   {{t.testimony}}
                 </p>
-                <h6 style="text-align: end;">-User</h6>
+                <h6 style="text-align: end;">-{{t.name}}</h6>
             </div>
+            }
+
+            }
+            @else {
+            <h4 class="text-center text-danger">No Testimonials Added Yet!!</h4>
+            }
+
 
         </div>
     </div>
