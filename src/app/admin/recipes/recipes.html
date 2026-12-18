@@ -33,9 +33,9 @@
                                 alt="foodimg" height="200px" width="200px">
                         </td>
                         <td>
-                            <a routerLink="/recipe/1"><i class="fa-regular fa-pen-to-square fa-lg"
+                            <a routerLink="/admin/recipe/edit/{{i?._id}}"><i class="fa-regular fa-pen-to-square fa-lg"
                                     style="color: rgb(255, 212, 59);"></i></a>
-                            <button class="btn"><i class="fa-solid fa-trash fa-lg"
+                            <button (click)="deleteRecipe(i._id)" class="btn"><i class="fa-solid fa-trash fa-lg"
                                     style="color: rgb(235, 10, 10);"></i></button>
                         </td>
                     </tr>

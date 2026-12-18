@@ -33,4 +33,20 @@ export class Recipes implements OnInit {
     })
   }
 
+  deleteRecipe(id:any){
+    this.api.deleteRecipeApi(id).subscribe({
+      next:(res:any)=>{
+        console.log(res)
+        alert("Recipe Deleted!!")
+        this.getData()
+      }
+      ,error:(err:any)=>{
+        alert("Deletion Failed!! Something Went Wrong")
+        if(err.error){
+          alert(err.error)
+        }
+      }
+    })
+  }
+
 }

@@ -6,46 +6,94 @@
         <div class="col-sm-6 col-md-9 p-2 d-flex justify-content-center align-items-center">
 
             <div class="w-75 border shadow p-2">
+                @if(recipe_id){
+                <h3 class="text-center my-2">Edit Recipe</h3>
+                }
+                @else {
                 <h3 class="text-center my-2">Add Recipe</h3>
+
+                }
                 <form action="">
                     <div class="row">
                         <div class="col-md-6">
-                            <input type="text" placeholder="Name" [(ngModel)]="recipeData.name" name="Name" class="form-control mb-3">
-                            <input type="text" placeholder="Preperation Time(Minutes)" [(ngModel)]="recipeData.prepTimeMinutes" name="prepTime"
+                            <input type="text" placeholder="Name" [(ngModel)]="recipeData.name" name="Name"
                                 class="form-control mb-3">
-                            <input type="text" placeholder="Cooking Time(Minutes)" [(ngModel)]="recipeData.cookTimeMinutes" name="cookTime"
+                            <input type="text" placeholder="Preperation Time(Minutes)"
+                                [(ngModel)]="recipeData.prepTimeMinutes" name="prepTime" class="form-control mb-3">
+                            <input type="text" placeholder="Cooking Time(Minutes)"
+                                [(ngModel)]="recipeData.cookTimeMinutes" name="cookTime" class="form-control mb-3">
+                            <input type="text" placeholder="Cuisine" name="cuisine" [(ngModel)]="recipeData.cuisine"
                                 class="form-control mb-3">
-                            <input type="text" placeholder="Cuisine" name="cuisine" [(ngModel)]="recipeData.cuisine" class="form-control mb-3">
                             <div class="d-flex">
-                                <input type="text" name="ingredient" placeholder="Ingredients"
+                                <input type="text" name="ingredients" placeholder="Ingredients" #ingElement
                                     class="form-control w-75">
-                                <button class="btn w-25 btn-outline-dark">+</button>
+                                <button class="btn w-25 btn-outline-dark" (click)="handleInput(ingElement)">+</button>
                             </div>
+                            @if(ingredientsArray.length>0){
+                            <div>
+                                @for(ing of ingredientsArray;track ing){
+                                <div class="d-flex justify-content-between border p-2 bg-info my-1 rounded">
+                                    <span>{{ing}}</span>
+                                    <button class="btn btn-close" (click)="removeIngredient(ing)"></button>
+                                </div>
+                                }
+                            </div>
+                            }
+                            <div></div>
                         </div>
                         <div class="col-md-6">
-                            <input type="text" placeholder="Calories Per Servings" [(ngModel)]="recipeData.caloriesPerServing" name="calory"
+                            <input type="text" placeholder="Calories Per Servings"
+                                [(ngModel)]="recipeData.caloriesPerServing" name="calory" class="form-control mb-3">
+                            <input type="text" placeholder="Servings" name="servings" [(ngModel)]="recipeData.servings"
                                 class="form-control mb-3">
-                            <input type="text" placeholder="Servings" name="servings" [(ngModel)]="recipeData.servings" class="form-control mb-3">
-                            <select name="difficulty" id="" class="form-control mb-3" [(ngModel)]="recipeData.difficulty">
-                                <option value="" disabled selected>--Select Difficulty--</option>
-                                <option value="easy">Easy</option>
-                                <option value="medium">Medium</option>
-                                <option value="hard">Hard</option>
+                            <select name="difficulty" id="" class="form-control mb-3"
+                                [(ngModel)]="recipeData.difficulty">
+                                <option value="" disabled>--Select Difficulty--</option>
+                                <option value="Easy">Easy</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Hard">Hard</option>
                             </select>
-                            <input type="text" name="imag" placeholder="Image URL" [(ngModel)]="recipeData.image" class="form-control mb-3">
+                            <input type="text" name="imag" placeholder="Image URL" [(ngModel)]="recipeData.image"
+                                class="form-control mb-3">
                             <div class="d-flex">
-                                <input type="text" name="instructions" placeholder="Instructions"
+                                <input type="text" name="instructions" placeholder="Instructions" #insElement
                                     class="form-control w-75">
-                                <button class="btn w-25 btn-outline-dark">+</button>
+                                <button class="btn w-25 btn-outline-dark" (click)="handleInput(insElement)">+</button>
                             </div>
+                            @if(instructionsArray.length>0){
+                            <div>
+                                @for(ins of instructionsArray;track ins){
+                                <div class="d-flex justify-content-between border p-2 bg-info my-1 rounded">
+                                    <span>{{ins}}</span>
+                                    <button class="btn btn-close" (click)="removeInstruction(ins)"></button>
+                                </div>
+                                }
+                            </div>
+                            }
                         </div>
                     </div>
                     <div class="my-3 d-flex gap-2 ">
-                        <input type="text" name="mealType" placeholder="Meal Type" class="form-control">
-                        <button class="btn btn-outline-dark">+</button>
+                        <input type="text" name="mealType" #mealElement placeholder="Meal Type" class="form-control">
+                        <button class="btn btn-outline-dark" (click)="handleInput(mealElement)">+</button>
                     </div>
+                    @if(mealTypesArray.length>0){
+                    <div class="d-flex gap-4 my-2">
+                        @for(meal of mealTypesArray;track meal){
+                        <div class="d-flex gap-2 border px-1 align-items-center rounded">
+                            <span>{{meal}}</span>
+                            <button class="btn" (click)="removeMealType(meal)">x</button>
+                        </div>
+                        }
+                    </div>
+                    }
                     <div class="d-grid">
+                        @if(recipe_id){
+                        <button class="btn btn-success" (click)="handleUpdate()" type="button">Update</button>
+                        }
+                        @else {
                         <button class="btn btn-success" (click)="handleSubmit()" type="button">Submit</button>
+
+                        }
                     </div>
                 </form>
             </div>

@@ -11,6 +11,7 @@ const routes: Routes = [
   {path:'',component:Dashboard},
   {path:'recipes',component:Recipes},
   {path:'recipe/add',component:ManageRecipe},
+  {path:'recipe/edit/:id',component:ManageRecipe},
   {path:'downloads',component:Downloads},
   {path:'users',component:Users},
   {path:'feedbacks',component:Feedback},

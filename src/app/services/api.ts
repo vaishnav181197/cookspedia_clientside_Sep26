@@ -82,4 +82,16 @@ export class Api {
     return this.http.put(`${this.base_url}/update-profile`,data,this.appendToken())
   }
 
+  addRecipeApi(data:any){
+    return this.http.post(`${this.base_url}/addrecipe`,data,this.appendToken())
+  }
+
+  editRecipeApi(id:any,data:any){
+    return this.http.put(`${this.base_url}/update-recipe/${id}`,data,this.appendToken())
+  }
+
+  deleteRecipeApi(id:any){
+    return this.http.delete(`${this.base_url}/delete-recipe/${id}`,this.appendToken())
+  }
+
 }
